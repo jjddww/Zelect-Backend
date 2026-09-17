@@ -1,0 +1,4461 @@
+{
+  "paths": {
+    "/api/home/banner": {
+      "get": {
+        "tags": [
+          "Home"
+        ],
+        "summary": "홈 기획전 배너 조회",
+        "operationId": "getapihomebanner",
+        "description": "",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "exhibitions": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Exhibition"
+                          }
+                        }
+                      },
+                      "required": [
+                        "exhibitions"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/home/foryou": {
+      "get": {
+        "tags": [
+          "Home"
+        ],
+        "summary": "추천 상품 조회",
+        "operationId": "getapihomeforyou",
+        "description": "현재 사용자별 인증 없이 공통 추천 상품을 반환합니다.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "recommendations": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HomeProduct"
+                          }
+                        }
+                      },
+                      "required": [
+                        "recommendations"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/home/new": {
+      "get": {
+        "tags": [
+          "Home"
+        ],
+        "summary": "신상품 조회",
+        "operationId": "getapihomenew",
+        "description": "",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "newProducts": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HomeProduct"
+                          }
+                        }
+                      },
+                      "required": [
+                        "newProducts"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/home/sdui": {
+      "get": {
+        "tags": [
+          "Home"
+        ],
+        "summary": "홈 SDUI 조회",
+        "operationId": "getapihomesdui",
+        "description": "",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "schemaVersion": {
+                          "type": "string",
+                          "enum": [
+                            "1.0"
+                          ]
+                        },
+                        "screenId": {
+                          "type": "string",
+                          "enum": [
+                            "home"
+                          ]
+                        },
+                        "components": {
+                          "type": "array",
+                          "items": {
+                            "oneOf": [
+                              {
+                                "$ref": "#/components/schemas/ExhibitionComponent"
+                              },
+                              {
+                                "$ref": "#/components/schemas/ProductComponent"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "schemaVersion",
+                        "screenId",
+                        "components"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/category/categories": {
+      "get": {
+        "tags": [
+          "Category"
+        ],
+        "summary": "상위·하위 카테고리 조회",
+        "operationId": "getapicategorycategories",
+        "description": "",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "categories": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Category"
+                          }
+                        }
+                      },
+                      "required": [
+                        "categories"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/brand/brandlist": {
+      "get": {
+        "tags": [
+          "Brand"
+        ],
+        "summary": "브랜드 목록 조회",
+        "operationId": "getapibrandbrandlist",
+        "description": "",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "brands": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "example": 1,
+                                "minimum": 1
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "image_url": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "desc": {
+                                "type": "string",
+                                "nullable": true
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "image_url",
+                              "desc"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "brands"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/brand/brand-of-week": {
+      "get": {
+        "tags": [
+          "Brand"
+        ],
+        "summary": "이번 주 브랜드 조회",
+        "operationId": "getapibrandbrandofweek",
+        "description": "",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "brand": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "example": 1,
+                              "minimum": 1
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "desc": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "headline": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "subheadline": {
+                              "type": "string",
+                              "nullable": true
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "desc",
+                            "headline",
+                            "subheadline"
+                          ],
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "brand"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/products/by-brand": {
+      "get": {
+        "tags": [
+          "Product"
+        ],
+        "summary": "브랜드별 상품 목록",
+        "operationId": "getapiproductsbybrand",
+        "description": "page/size 기본값은 1/20이며 size는 최대 100으로 보정됩니다.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "brandId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "example": 20,
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "products": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/ProductSummary"
+                          }
+                        },
+                        "pagination": {
+                          "$ref": "#/components/schemas/Pagination"
+                        }
+                      },
+                      "required": [
+                        "products",
+                        "pagination"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "잘못된 요청",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/products/by-category": {
+      "get": {
+        "tags": [
+          "Product"
+        ],
+        "summary": "카테고리별 상품 목록",
+        "operationId": "getapiproductsbycategory",
+        "description": "page/size 기본값은 1/20이며 size는 최대 100으로 보정됩니다.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "categoryId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "example": 20,
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "products": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/ProductSummary"
+                          }
+                        },
+                        "pagination": {
+                          "$ref": "#/components/schemas/Pagination"
+                        }
+                      },
+                      "required": [
+                        "products",
+                        "pagination"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "잘못된 요청",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/products/{productId}": {
+      "get": {
+        "tags": [
+          "Product"
+        ],
+        "summary": "상품 상세 조회",
+        "operationId": "getapiproductsproductId",
+        "description": "장바구니 추가에는 data.product.options[].id를 productOptionId로 사용합니다.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "product": {
+                          "$ref": "#/components/schemas/ProductDetail"
+                        }
+                      },
+                      "required": [
+                        "product"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "잘못된 요청",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "대상을 찾을 수 없음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/search": {
+      "get": {
+        "tags": [
+          "Search"
+        ],
+        "summary": "상품 검색",
+        "operationId": "getapisearch",
+        "description": "",
+        "security": [],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "후드티",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "example": 20,
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "query": {
+                          "type": "string",
+                          "example": "후드티"
+                        },
+                        "products": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "example": 1,
+                                "minimum": 1
+                              },
+                              "name": {
+                                "type": "string",
+                                "example": "후드티"
+                              },
+                              "price": {
+                                "type": "integer",
+                                "example": 10000
+                              },
+                              "discountRate": {
+                                "type": "integer",
+                                "example": 10
+                              },
+                              "discountedPrice": {
+                                "type": "integer",
+                                "example": 9000
+                              },
+                              "thumbnailUrl": {
+                                "type": "string",
+                                "example": "https://example.com/product.png",
+                                "nullable": true
+                              },
+                              "likeCount": {
+                                "type": "integer",
+                                "example": 0
+                              },
+                              "brand": {
+                                "$ref": "#/components/schemas/BrandSummary"
+                              },
+                              "status": {
+                                "type": "string",
+                                "example": "ACTIVE"
+                              },
+                              "category": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer",
+                                    "example": 1,
+                                    "minimum": 1
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "price",
+                              "discountRate",
+                              "discountedPrice",
+                              "thumbnailUrl",
+                              "likeCount",
+                              "brand",
+                              "status",
+                              "category"
+                            ]
+                          }
+                        },
+                        "pagination": {
+                          "type": "object",
+                          "properties": {
+                            "page": {
+                              "type": "integer",
+                              "example": 1
+                            },
+                            "size": {
+                              "type": "integer",
+                              "example": 20
+                            },
+                            "totalCount": {
+                              "type": "integer",
+                              "example": 25
+                            },
+                            "totalPages": {
+                              "type": "integer",
+                              "example": 2
+                            },
+                            "hasNext": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "page",
+                            "size",
+                            "totalCount",
+                            "totalPages",
+                            "hasNext"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "query",
+                        "products",
+                        "pagination"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "잘못된 요청",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users/signup": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "회원가입",
+        "operationId": "postapiuserssignup",
+        "description": "",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignUp"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "생성 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "user": {
+                          "$ref": "#/components/schemas/User"
+                        }
+                      },
+                      "required": [
+                        "user"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "잘못된 요청",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "상태 충돌·재고 부족·검증 실패",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users/login": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "로그인",
+        "operationId": "postapiuserslogin",
+        "description": "accessToken을 Swagger 상단 Authorize에 입력합니다. API Secret이 아닌 회원 로그인 JWT입니다.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "loginId": {
+                    "type": "string",
+                    "example": "zelect_test"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "test-password-123",
+                    "format": "password"
+                  }
+                },
+                "required": [
+                  "loginId",
+                  "password"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "accessToken": {
+                          "type": "string",
+                          "example": "로그인 후 발급된 JWT"
+                        },
+                        "user": {
+                          "$ref": "#/components/schemas/User"
+                        }
+                      },
+                      "required": [
+                        "accessToken",
+                        "user"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "잘못된 요청",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "토큰 누락·만료 또는 로그인 실패",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "접근 불가",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/like": {
+      "get": {
+        "tags": [
+          "Like"
+        ],
+        "summary": "내 좋아요 상품 조회",
+        "operationId": "getapilike",
+        "description": "주의: 현재 컨트롤러는 서비스 호출 후 res.json을 전송하지 않아 성공 요청이 응답 없이 대기합니다. 아래 스키마는 서비스 반환 형태이며 실제 200 응답은 구현 보완이 필요합니다.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "products": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/HomeProduct"
+                          }
+                        }
+                      },
+                      "required": [
+                        "products"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "로그인 토큰이 필요하거나 유효하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/like/products/{productId}": {
+      "post": {
+        "tags": [
+          "Like"
+        ],
+        "summary": "상품 좋아요 추가",
+        "operationId": "postapilikeproductsproductId",
+        "description": "",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "productId": {
+                          "type": "integer",
+                          "example": 1,
+                          "minimum": 1
+                        },
+                        "liked": {
+                          "type": "boolean"
+                        },
+                        "likeCount": {
+                          "type": "integer",
+                          "example": 1
+                        }
+                      },
+                      "required": [
+                        "productId",
+                        "liked",
+                        "likeCount"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "잘못된 요청",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "로그인 토큰이 필요하거나 유효하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "대상을 찾을 수 없음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Like"
+        ],
+        "summary": "상품 좋아요 삭제",
+        "operationId": "deleteapilikeproductsproductId",
+        "description": "",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "productId": {
+                          "type": "integer",
+                          "example": 1,
+                          "minimum": 1
+                        },
+                        "liked": {
+                          "type": "boolean"
+                        },
+                        "likeCount": {
+                          "type": "integer",
+                          "example": 1
+                        }
+                      },
+                      "required": [
+                        "productId",
+                        "liked",
+                        "likeCount"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "잘못된 요청",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "로그인 토큰이 필요하거나 유효하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "대상을 찾을 수 없음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cart": {
+      "get": {
+        "tags": [
+          "Cart"
+        ],
+        "summary": "내 장바구니 조회",
+        "operationId": "getapicart",
+        "description": "",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/CartItem"
+                          }
+                        },
+                        "totalQuantity": {
+                          "type": "integer",
+                          "example": 1
+                        },
+                        "totalPrice": {
+                          "type": "integer",
+                          "example": 9000
+                        }
+                      },
+                      "required": [
+                        "items",
+                        "totalQuantity",
+                        "totalPrice"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "로그인 토큰이 필요하거나 유효하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cart/items": {
+      "post": {
+        "tags": [
+          "Cart"
+        ],
+        "summary": "장바구니 상품 추가",
+        "operationId": "postapicartitems",
+        "description": "같은 상품 옵션은 기존 장바구니 수량에 합산됩니다.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "productOptionId": {
+                    "type": "integer",
+                    "example": 1,
+                    "minimum": 1
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "example": 1,
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "productOptionId",
+                  "quantity"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "생성 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "cartItemId": {
+                          "type": "integer",
+                          "example": 1,
+                          "minimum": 1
+                        },
+                        "productOptionId": {
+                          "type": "integer",
+                          "example": 1,
+                          "minimum": 1
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "example": 1
+                        }
+                      },
+                      "required": [
+                        "cartItemId",
+                        "productOptionId",
+                        "quantity"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "잘못된 요청",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "로그인 토큰이 필요하거나 유효하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "대상을 찾을 수 없음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "상태 충돌·재고 부족·검증 실패",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cart/items/{cartItemId}": {
+      "patch": {
+        "tags": [
+          "Cart"
+        ],
+        "summary": "장바구니 수량 변경",
+        "operationId": "patchapicartitemscartItemId",
+        "description": "",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "cartItemId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "quantity": {
+                    "type": "integer",
+                    "example": 2,
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "quantity"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "cartItemId": {
+                          "type": "integer",
+                          "example": 1,
+                          "minimum": 1
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "example": 2
+                        }
+                      },
+                      "required": [
+                        "cartItemId",
+                        "quantity"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "잘못된 요청",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "로그인 토큰이 필요하거나 유효하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "대상을 찾을 수 없음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "상태 충돌·재고 부족·검증 실패",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Cart"
+        ],
+        "summary": "장바구니 항목 삭제",
+        "operationId": "deleteapicartitemscartItemId",
+        "description": "",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "cartItemId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "cartItemId": {
+                          "type": "integer",
+                          "example": 1,
+                          "minimum": 1
+                        }
+                      },
+                      "required": [
+                        "cartItemId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "잘못된 요청",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "로그인 토큰이 필요하거나 유효하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "대상을 찾을 수 없음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/order": {
+      "post": {
+        "tags": [
+          "Order"
+        ],
+        "summary": "주문 생성 및 재고 예약",
+        "operationId": "postapiorder",
+        "description": "서버가 상품 DB에서 금액을 계산하고 주문·주문상품·결제를 생성합니다. 재고는 기본 10분 예약 차감되며 장바구니는 결제 확정 후 삭제됩니다. 이 응답의 paymentId와 totalAmount를 결제창에 그대로 사용하세요. 주문 생성 요청 자체는 멱등하지 않습니다.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrder"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "생성 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "orderId": {
+                          "type": "integer",
+                          "example": 1,
+                          "minimum": 1
+                        },
+                        "orderNumber": {
+                          "type": "string",
+                          "example": "ORD-example-001"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "PENDING_PAYMENT"
+                          ]
+                        },
+                        "payment": {
+                          "$ref": "#/components/schemas/CheckoutPayment"
+                        }
+                      },
+                      "required": [
+                        "orderId",
+                        "orderNumber",
+                        "status",
+                        "payment"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "잘못된 요청",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "로그인 토큰이 필요하거나 유효하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "대상을 찾을 수 없음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "상태 충돌·재고 부족·검증 실패",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Order"
+        ],
+        "summary": "내 주문 목록 조회",
+        "operationId": "getapiorder",
+        "description": "",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "example": 20,
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "orders": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/OrderSummary"
+                          }
+                        },
+                        "pagination": {
+                          "type": "object",
+                          "properties": {
+                            "page": {
+                              "type": "integer",
+                              "example": 1
+                            },
+                            "size": {
+                              "type": "integer",
+                              "example": 20
+                            },
+                            "totalCount": {
+                              "type": "integer",
+                              "example": 1
+                            },
+                            "totalPages": {
+                              "type": "integer",
+                              "example": 1
+                            }
+                          },
+                          "required": [
+                            "page",
+                            "size",
+                            "totalCount",
+                            "totalPages"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "orders",
+                        "pagination"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "잘못된 요청",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "로그인 토큰이 필요하거나 유효하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/order/{orderId}": {
+      "get": {
+        "tags": [
+          "Order"
+        ],
+        "summary": "내 주문 상세 조회",
+        "operationId": "getapiorderorderId",
+        "description": "현재 응답에는 paymentId 및 부분 취소 수량은 포함되지 않습니다.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/OrderDetail"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "잘못된 요청",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "로그인 토큰이 필요하거나 유효하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "대상을 찾을 수 없음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/order/{orderId}/shipment": {
+      "get": {
+        "tags": [
+          "Order"
+        ],
+        "summary": "내 주문 배송 조회",
+        "operationId": "getapiorderorderIdshipment",
+        "description": "배송 정보가 아직 생성되지 않았으면 shipment는 null입니다. 관리자 배송 생성/상태 변경 API는 현재 구현되어 있지 않습니다.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "orderId": {
+                          "type": "integer",
+                          "example": 1,
+                          "minimum": 1
+                        },
+                        "orderNumber": {
+                          "type": "string",
+                          "example": "ORD-example-001"
+                        },
+                        "orderStatus": {
+                          "type": "string",
+                          "enum": [
+                            "PENDING_PAYMENT",
+                            "ORDERED",
+                            "PREPARING",
+                            "SHIPPED",
+                            "DELIVERED",
+                            "CANCELED"
+                          ]
+                        },
+                        "shipment": {
+                          "$ref": "#/components/schemas/Shipment",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "orderId",
+                        "orderNumber",
+                        "orderStatus",
+                        "shipment"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "잘못된 요청",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "로그인 토큰이 필요하거나 유효하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "대상을 찾을 수 없음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/payments/confirm": {
+      "post": {
+        "tags": [
+          "Payment"
+        ],
+        "summary": "재고 확인 후 결제 수동 승인",
+        "operationId": "postapipaymentsconfirm",
+        "description": "포트원 채널에서 수동 승인을 활성화해야 합니다. 카드 인증 후 받은 paymentToken을 전달하면 예약 유효성을 확인하고 서버 주문 금액·KRW·테스트 여부로 승인을 요청합니다. 승인 후 최신 결제를 검증해 DB에 반영합니다. 정상 흐름에서는 complete를 추가 호출할 필요가 없습니다. 이미 처리된 결제는 재고를 다시 차감하지 않습니다.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "paymentId": {
+                    "type": "string",
+                    "example": "payment-example-001",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "paymentToken": {
+                    "type": "string",
+                    "example": "결제창이 반환한 토큰",
+                    "minLength": 1,
+                    "writeOnly": true
+                  },
+                  "txId": {
+                    "type": "string",
+                    "example": "결제창이 반환한 txId",
+                    "maxLength": 100
+                  }
+                },
+                "required": [
+                  "paymentId",
+                  "paymentToken"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/PaymentResult"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "잘못된 요청",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "로그인 토큰이 필요하거나 유효하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "대상을 찾을 수 없음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "상태 충돌·재고 부족·검증 실패",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "포트원 API 호출 또는 응답 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/payments/complete": {
+      "post": {
+        "tags": [
+          "Payment"
+        ],
+        "summary": "승인된 결제 검증 및 주문 동기화",
+        "operationId": "postapipaymentscomplete",
+        "description": "카드 승인을 발생시키는 API가 아닙니다. 자동 승인 후 또는 수동 승인 응답 유실 후 결제 상태를 재조회·검증하고 DB에 반영합니다. PAID가 아니면 409를 반환하지만 조회한 FAILED/취소 상태는 DB에 반영될 수 있습니다. 금액 불일치 시 자동 환불은 현재 없습니다.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "paymentId": {
+                    "type": "string",
+                    "example": "payment-example-001",
+                    "minLength": 1,
+                    "maxLength": 100
+                  }
+                },
+                "required": [
+                  "paymentId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/PaymentResult"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "잘못된 요청",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "로그인 토큰이 필요하거나 유효하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "대상을 찾을 수 없음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "상태 충돌·재고 부족·검증 실패",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "포트원 API 호출 또는 응답 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/payments/{paymentId}/cancel-all": {
+      "post": {
+        "tags": [
+          "Payment"
+        ],
+        "summary": "사용자 전체 주문·결제 취소",
+        "operationId": "postapipaymentspaymentIdcancelall",
+        "description": "결제 대기 상태는 예약을 풀고 내부 주문을 취소합니다. PAID/PARTIALLY_CANCELED는 ORDERED 상태일 때 남은 결제액을 취소하고 취소 성공 시 재고를 복구합니다. 승인 진행 중 또는 배송 준비 이후에는 거부됩니다. 로컬 PENDING_PAYMENT 상태라도 실제 PG 승인이 없는지 주의해야 합니다. 같은 requestId 재요청은 기존 취소 결과를 반환합니다.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "paymentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "payment-example-001",
+              "maxLength": 100
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelAll"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/CancellationResult"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "잘못된 요청",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "로그인 토큰이 필요하거나 유효하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "대상을 찾을 수 없음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "상태 충돌·재고 부족·검증 실패",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "포트원 API 호출 또는 응답 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/payments/{paymentId}/cancel": {
+      "post": {
+        "tags": [
+          "Payment"
+        ],
+        "summary": "상품·수량 기준 부분 취소",
+        "operationId": "postapipaymentspaymentIdcancel",
+        "description": "orderItemId는 주문 상세 items[].id입니다. PAID/PARTIALLY_CANCELED이며 주문이 ORDERED일 때만 가능합니다. 취소 금액은 서버가 주문 단가로 계산합니다. 취소 성공 시 해당 수량만 재고 복구합니다. 요청에 중복 orderItemId를 넣지 마세요.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "paymentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "payment-example-001"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelItems"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "처리 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/CancellationResult"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "잘못된 요청",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "로그인 토큰이 필요하거나 유효하지 않음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "대상을 찾을 수 없음",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "상태 충돌·재고 부족·검증 실패",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "서버 내부 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "포트원 API 호출 또는 응답 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/payments/webhook": {
+      "post": {
+        "tags": [
+          "Payment"
+        ],
+        "summary": "포트원 V2 웹훅 수신",
+        "operationId": "receivePortOneWebhook",
+        "description": "앱이 호출하는 API가 아닙니다. 포트원이 등록된 공개 URL로 보내는 서명된 원문 JSON을 받습니다. PORTONE_WEBHOOK_SECRET으로 서명을 검증한 후 이벤트 순서가 아닌 포트원 최신 조회 상태로 동기화합니다. Swagger에서 임의 JSON을 전송하면 유효한 서명이 없으므로 실패합니다.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "webhook-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "포트원이 제공한 서명 검증 헤더"
+          },
+          {
+            "name": "webhook-timestamp",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "포트원이 제공한 서명 검증 헤더"
+          },
+          {
+            "name": "webhook-signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "포트원이 제공한 서명 검증 헤더"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "example": {
+                  "type": "Transaction.Paid",
+                  "timestamp": "2026-09-17T10:00:00.000Z",
+                  "data": {
+                    "paymentId": "payment-example-001",
+                    "storeId": "store-example",
+                    "transactionId": "transaction-example"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "수신 및 동기화 완료 또는 처리 대상이 아닌 이벤트",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string",
+                  "example": "OK"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "서명 검증 실패 또는 잘못된 원문",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "결제 검증 또는 재고 처리 충돌",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "시크릿 설정 누락 또는 서버 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "포트원 조회 오류",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              false
+            ]
+          },
+          "message": {
+            "type": "string",
+            "example": "요청을 처리할 수 없습니다."
+          }
+        },
+        "required": [
+          "success",
+          "message"
+        ]
+      },
+      "BrandSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "Zelect"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "HomeProduct": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "후드티"
+          },
+          "thumbnail": {
+            "type": "string",
+            "example": "https://example.com/product.png",
+            "nullable": true
+          },
+          "price": {
+            "type": "integer",
+            "example": 10000
+          },
+          "discountRate": {
+            "type": "integer",
+            "example": 10,
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "thumbnail",
+          "price",
+          "discountRate"
+        ]
+      },
+      "Exhibition": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "title": {
+            "type": "string",
+            "example": "가을 기획전"
+          },
+          "bannerImageUrl": {
+            "type": "string",
+            "example": "https://example.com/banner.png",
+            "nullable": true
+          },
+          "startAt": {
+            "type": "string",
+            "example": "2026-09-17T10:00:00.000Z",
+            "format": "date-time"
+          },
+          "endAt": {
+            "type": "string",
+            "example": "2026-09-17T10:00:00.000Z",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "bannerImageUrl",
+          "startAt",
+          "endAt"
+        ]
+      },
+      "ProductSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "후드티"
+          },
+          "price": {
+            "type": "integer",
+            "example": 10000
+          },
+          "discountRate": {
+            "type": "integer",
+            "example": 10
+          },
+          "discountedPrice": {
+            "type": "integer",
+            "example": 9000
+          },
+          "thumbnailUrl": {
+            "type": "string",
+            "example": "https://example.com/product.png",
+            "nullable": true
+          },
+          "likeCount": {
+            "type": "integer",
+            "example": 0
+          },
+          "brand": {
+            "$ref": "#/components/schemas/BrandSummary"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "price",
+          "discountRate",
+          "discountedPrice",
+          "thumbnailUrl",
+          "likeCount",
+          "brand"
+        ]
+      },
+      "Pagination": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "example": 1
+          },
+          "size": {
+            "type": "integer",
+            "example": 20
+          }
+        },
+        "required": [
+          "page",
+          "size"
+        ]
+      },
+      "CategoryChild": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "상의"
+          },
+          "sortOrder": {
+            "type": "integer",
+            "example": 1
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "sortOrder"
+        ]
+      },
+      "Category": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "의류"
+          },
+          "sortOrder": {
+            "type": "integer",
+            "example": 1
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CategoryChild"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "sortOrder",
+          "children"
+        ]
+      },
+      "ProductOption": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "color": {
+            "type": "string",
+            "example": "BLACK"
+          },
+          "size": {
+            "type": "string",
+            "example": "M"
+          },
+          "stockQuantity": {
+            "type": "integer",
+            "example": 10
+          },
+          "additionalPrice": {
+            "type": "integer",
+            "example": 0
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "SOLD_OUT",
+              "HIDDEN"
+            ]
+          },
+          "soldOut": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "color",
+          "size",
+          "stockQuantity",
+          "additionalPrice",
+          "status",
+          "soldOut"
+        ]
+      },
+      "ProductDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "후드티"
+          },
+          "price": {
+            "type": "integer",
+            "example": 10000
+          },
+          "discountRate": {
+            "type": "integer",
+            "example": 10
+          },
+          "discountedPrice": {
+            "type": "integer",
+            "example": 9000
+          },
+          "thumbnailUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": true
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "SOLD_OUT",
+              "HIDDEN"
+            ]
+          },
+          "likeCount": {
+            "type": "integer",
+            "example": 0
+          },
+          "brand": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "example": 1,
+                "minimum": 1
+              },
+              "name": {
+                "type": "string"
+              },
+              "logoUrl": {
+                "type": "string",
+                "nullable": true
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "logoUrl"
+            ]
+          },
+          "category": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "example": 1,
+                "minimum": 1
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ]
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "example": 1,
+                  "minimum": 1
+                },
+                "imageUrl": {
+                  "type": "string"
+                },
+                "sortOrder": {
+                  "type": "integer",
+                  "example": 1
+                }
+              },
+              "required": [
+                "id",
+                "imageUrl",
+                "sortOrder"
+              ]
+            }
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductOption"
+            }
+          },
+          "descriptions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "example": 1,
+                  "minimum": 1
+                },
+                "title": {
+                  "type": "string"
+                },
+                "content": {
+                  "type": "string"
+                },
+                "sortOrder": {
+                  "type": "integer",
+                  "example": 1
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "content",
+                "sortOrder"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "price",
+          "discountRate",
+          "discountedPrice",
+          "thumbnailUrl",
+          "description",
+          "status",
+          "likeCount",
+          "brand",
+          "category",
+          "images",
+          "options",
+          "descriptions"
+        ]
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "loginId": {
+            "type": "string",
+            "example": "zelect_test"
+          },
+          "email": {
+            "type": "string",
+            "example": "test@example.com"
+          },
+          "name": {
+            "type": "string",
+            "example": "홍길동"
+          },
+          "phone": {
+            "type": "string",
+            "example": "01012345678"
+          },
+          "address": {
+            "type": "string",
+            "example": "서울시 강남구"
+          },
+          "grade": {
+            "type": "string",
+            "enum": [
+              "GENERAL",
+              "VIP",
+              "VVIP"
+            ]
+          },
+          "mileage": {
+            "type": "integer",
+            "example": 0
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE",
+              "SUSPENDED"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "loginId",
+          "email",
+          "name",
+          "phone",
+          "address",
+          "grade",
+          "mileage",
+          "status"
+        ]
+      },
+      "SignUp": {
+        "type": "object",
+        "properties": {
+          "loginId": {
+            "type": "string",
+            "example": "zelect_test",
+            "pattern": "^[A-Za-z0-9_]{4,30}$",
+            "minLength": 4,
+            "maxLength": 30
+          },
+          "email": {
+            "type": "string",
+            "example": "test@example.com",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "example": "test-password-123",
+            "minLength": 8,
+            "maxLength": 72,
+            "format": "password",
+            "writeOnly": true
+          },
+          "name": {
+            "type": "string",
+            "example": "홍길동",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "phone": {
+            "type": "string",
+            "example": "01012345678",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "address": {
+            "type": "string",
+            "example": "서울시 강남구",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "loginId",
+          "email",
+          "password",
+          "name",
+          "phone",
+          "address"
+        ]
+      },
+      "CartItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "quantity": {
+            "type": "integer",
+            "example": 1
+          },
+          "unitPrice": {
+            "type": "integer",
+            "example": 10000
+          },
+          "discountedUnitPrice": {
+            "type": "integer",
+            "example": 9000
+          },
+          "subtotal": {
+            "type": "integer",
+            "example": 9000
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "AVAILABLE",
+              "SOLD_OUT",
+              "INSUFFICIENT_STOCK"
+            ]
+          },
+          "available": {
+            "type": "boolean"
+          },
+          "product": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "example": 1,
+                "minimum": 1
+              },
+              "name": {
+                "type": "string",
+                "example": "후드티"
+              },
+              "thumbnailUrl": {
+                "type": "string",
+                "nullable": true
+              },
+              "price": {
+                "type": "integer",
+                "example": 10000
+              },
+              "discountRate": {
+                "type": "integer",
+                "example": 10
+              },
+              "status": {
+                "type": "string",
+                "example": "ACTIVE"
+              },
+              "brand": {
+                "$ref": "#/components/schemas/BrandSummary"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "thumbnailUrl",
+              "price",
+              "discountRate",
+              "status",
+              "brand"
+            ]
+          },
+          "option": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "example": 1,
+                "minimum": 1
+              },
+              "color": {
+                "type": "string",
+                "example": "BLACK"
+              },
+              "size": {
+                "type": "string",
+                "example": "M"
+              },
+              "additionalPrice": {
+                "type": "integer",
+                "example": 0
+              },
+              "stockQuantity": {
+                "type": "integer",
+                "example": 10
+              },
+              "status": {
+                "type": "string",
+                "example": "ACTIVE"
+              }
+            },
+            "required": [
+              "id",
+              "color",
+              "size",
+              "additionalPrice",
+              "stockQuantity",
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "quantity",
+          "unitPrice",
+          "discountedUnitPrice",
+          "subtotal",
+          "status",
+          "available",
+          "product",
+          "option"
+        ]
+      },
+      "CreateOrder": {
+        "type": "object",
+        "properties": {
+          "cartItemIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "example": 1,
+              "minimum": 1
+            },
+            "minItems": 1,
+            "maxItems": 100,
+            "example": [
+              1
+            ],
+            "description": "상품/옵션 ID가 아닌 로그인 사용자의 cart_items.id"
+          },
+          "recipientName": {
+            "type": "string",
+            "example": "홍길동",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "recipientPhone": {
+            "type": "string",
+            "example": "01012345678",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "zipCode": {
+            "type": "string",
+            "example": "06236",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "address": {
+            "type": "string",
+            "example": "서울시 강남구 테헤란로 123",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "addressDetail": {
+            "type": "string",
+            "example": "101호",
+            "maxLength": 255,
+            "nullable": true
+          },
+          "deliveryRequest": {
+            "type": "string",
+            "example": "문 앞에 놓아주세요",
+            "maxLength": 255,
+            "nullable": true
+          }
+        },
+        "required": [
+          "cartItemIds",
+          "recipientName",
+          "recipientPhone",
+          "zipCode",
+          "address"
+        ]
+      },
+      "CheckoutPayment": {
+        "type": "object",
+        "properties": {
+          "paymentId": {
+            "type": "string",
+            "example": "payment-example-001"
+          },
+          "storeId": {
+            "type": "string",
+            "example": "store-example"
+          },
+          "channelKey": {
+            "type": "string",
+            "example": "channel-key-example"
+          },
+          "orderName": {
+            "type": "string",
+            "example": "Zelect 주문"
+          },
+          "totalAmount": {
+            "type": "integer",
+            "example": 9000
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "KRW"
+            ],
+            "description": "브라우저 SDK에는 CURRENCY_KRW로 전달"
+          },
+          "reservationExpiresAt": {
+            "type": "string",
+            "example": "2026-09-17T10:00:00.000Z",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "paymentId",
+          "storeId",
+          "channelKey",
+          "orderName",
+          "totalAmount",
+          "currency",
+          "reservationExpiresAt"
+        ]
+      },
+      "OrderSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "orderNumber": {
+            "type": "string",
+            "example": "ORD-example-001"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING_PAYMENT",
+              "ORDERED",
+              "PREPARING",
+              "SHIPPED",
+              "DELIVERED",
+              "CANCELED"
+            ]
+          },
+          "totalPrice": {
+            "type": "integer",
+            "example": 9000
+          },
+          "itemCount": {
+            "type": "integer",
+            "example": 1
+          },
+          "representativeItem": {
+            "type": "object",
+            "properties": {
+              "productName": {
+                "type": "string",
+                "example": "후드티"
+              },
+              "thumbnailUrl": {
+                "type": "string",
+                "nullable": true
+              }
+            },
+            "required": [
+              "productName",
+              "thumbnailUrl"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "example": "2026-09-17T10:00:00.000Z",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "orderNumber",
+          "status",
+          "totalPrice",
+          "itemCount",
+          "representativeItem",
+          "createdAt"
+        ]
+      },
+      "OrderItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "productId": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1,
+            "nullable": true
+          },
+          "productOptionId": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1,
+            "nullable": true
+          },
+          "productName": {
+            "type": "string",
+            "example": "후드티"
+          },
+          "thumbnailUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "color": {
+            "type": "string",
+            "example": "BLACK"
+          },
+          "size": {
+            "type": "string",
+            "example": "M"
+          },
+          "unitPrice": {
+            "type": "integer",
+            "example": 9000
+          },
+          "quantity": {
+            "type": "integer",
+            "example": 1
+          },
+          "subtotal": {
+            "type": "integer",
+            "example": 9000
+          }
+        },
+        "required": [
+          "id",
+          "productId",
+          "productOptionId",
+          "productName",
+          "thumbnailUrl",
+          "color",
+          "size",
+          "unitPrice",
+          "quantity",
+          "subtotal"
+        ]
+      },
+      "OrderDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "orderNumber": {
+            "type": "string",
+            "example": "ORD-example-001"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING_PAYMENT",
+              "ORDERED",
+              "PREPARING",
+              "SHIPPED",
+              "DELIVERED",
+              "CANCELED"
+            ]
+          },
+          "itemsPrice": {
+            "type": "integer",
+            "example": 9000
+          },
+          "deliveryFee": {
+            "type": "integer",
+            "example": 0
+          },
+          "totalPrice": {
+            "type": "integer",
+            "example": 9000
+          },
+          "recipient": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "example": "홍길동"
+              },
+              "phone": {
+                "type": "string",
+                "example": "01012345678"
+              },
+              "zipCode": {
+                "type": "string",
+                "example": "06236"
+              },
+              "address": {
+                "type": "string",
+                "example": "서울시 강남구"
+              },
+              "addressDetail": {
+                "type": "string",
+                "example": "101호",
+                "nullable": true
+              }
+            },
+            "required": [
+              "name",
+              "phone",
+              "zipCode",
+              "address",
+              "addressDetail"
+            ]
+          },
+          "deliveryRequest": {
+            "type": "string",
+            "nullable": true
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderItem"
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "example": "2026-09-17T10:00:00.000Z",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "orderNumber",
+          "status",
+          "itemsPrice",
+          "deliveryFee",
+          "totalPrice",
+          "recipient",
+          "deliveryRequest",
+          "items",
+          "createdAt"
+        ]
+      },
+      "Shipment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "READY",
+              "PICKED_UP",
+              "IN_TRANSIT",
+              "OUT_FOR_DELIVERY",
+              "DELIVERED"
+            ]
+          },
+          "carrier": {
+            "type": "string",
+            "example": "CJ대한통운",
+            "nullable": true
+          },
+          "trackingNumber": {
+            "type": "string",
+            "example": "1234567890",
+            "nullable": true
+          },
+          "shippedAt": {
+            "type": "string",
+            "example": "2026-09-17T10:00:00.000Z",
+            "format": "date-time",
+            "nullable": true
+          },
+          "deliveredAt": {
+            "type": "string",
+            "example": "2026-09-17T10:00:00.000Z",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "carrier",
+          "trackingNumber",
+          "shippedAt",
+          "deliveredAt"
+        ]
+      },
+      "PaymentResult": {
+        "type": "object",
+        "properties": {
+          "paymentId": {
+            "type": "string",
+            "example": "payment-example-001"
+          },
+          "orderId": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PAID"
+            ]
+          },
+          "alreadyProcessed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "paymentId",
+          "orderId",
+          "status",
+          "alreadyProcessed"
+        ]
+      },
+      "CancellationResult": {
+        "type": "object",
+        "properties": {
+          "paymentId": {
+            "type": "string",
+            "example": "payment-example-001"
+          },
+          "requestId": {
+            "type": "string",
+            "example": "cancel-example-001"
+          },
+          "cancellationId": {
+            "type": "string",
+            "example": "cancellation-example"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "REQUESTED",
+              "SUCCEEDED",
+              "FAILED",
+              "CANCELED"
+            ],
+            "description": "CANCELED는 결제 전 전체 취소, SUCCEEDED는 PG 취소 성공. REQUESTED는 취소 완료가 아닌 접수 상태."
+          },
+          "amount": {
+            "type": "integer",
+            "example": 9000
+          },
+          "alreadyProcessed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "requestId",
+          "status",
+          "amount",
+          "alreadyProcessed"
+        ]
+      },
+      "CancelAll": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "example": "cancel-example-001",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "논리적 취소 요청별 고유값. 네트워크 재시도에는 동일한 값 사용"
+          },
+          "reason": {
+            "type": "string",
+            "example": "단순 변심",
+            "minLength": 1,
+            "maxLength": 255
+          }
+        },
+        "required": [
+          "requestId",
+          "reason"
+        ]
+      },
+      "CancelItems": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "example": "cancel-example-001",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "논리적 취소 요청별 고유값. 네트워크 재시도에는 동일한 값 사용"
+          },
+          "reason": {
+            "type": "string",
+            "example": "단순 변심",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "orderItemId": {
+                  "type": "integer",
+                  "example": 1,
+                  "minimum": 1
+                },
+                "quantity": {
+                  "type": "integer",
+                  "example": 1,
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "orderItemId",
+                "quantity"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "requestId",
+          "reason",
+          "items"
+        ]
+      },
+      "SduiAction": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "open_exhibition",
+              "open_product"
+            ]
+          },
+          "payload": {
+            "type": "object",
+            "properties": {
+              "exhibitionId": {
+                "type": "integer",
+                "example": 1,
+                "minimum": 1
+              },
+              "productId": {
+                "type": "integer",
+                "example": 1,
+                "minimum": 1
+              }
+            },
+            "minProperties": 1
+          }
+        },
+        "required": [
+          "type",
+          "payload"
+        ]
+      },
+      "SduiProduct": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "후드티"
+          },
+          "thumbnail": {
+            "type": "string",
+            "example": "https://example.com/product.png",
+            "nullable": true
+          },
+          "price": {
+            "type": "integer",
+            "example": 10000
+          },
+          "discountRate": {
+            "type": "integer",
+            "example": 10,
+            "nullable": true
+          },
+          "action": {
+            "$ref": "#/components/schemas/SduiAction"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "thumbnail",
+          "price",
+          "discountRate",
+          "action"
+        ]
+      },
+      "ExhibitionComponent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "home-exhibition"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "exhibitions"
+            ]
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "example": "기획전"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "example": 1,
+                      "minimum": 1
+                    },
+                    "title": {
+                      "type": "string",
+                      "example": "가을 기획전"
+                    },
+                    "bannerImageUrl": {
+                      "type": "string",
+                      "example": "https://example.com/banner.png",
+                      "nullable": true
+                    },
+                    "startAt": {
+                      "type": "string",
+                      "example": "2026-09-17T10:00:00.000Z",
+                      "format": "date-time"
+                    },
+                    "endAt": {
+                      "type": "string",
+                      "example": "2026-09-17T10:00:00.000Z",
+                      "format": "date-time"
+                    },
+                    "action": {
+                      "$ref": "#/components/schemas/SduiAction"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "title",
+                    "bannerImageUrl",
+                    "startAt",
+                    "endAt",
+                    "action"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "title",
+              "items"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "data"
+        ]
+      },
+      "ProductComponent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "recommended-products",
+              "new-products"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "products"
+            ]
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "personalized",
+              "new"
+            ]
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "example": "신상품"
+              },
+              "products": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/SduiProduct"
+                }
+              }
+            },
+            "required": [
+              "title",
+              "products"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "variant",
+          "data"
+        ]
+      }
+    }
+  }
+}

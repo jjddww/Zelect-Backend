@@ -1,22 +1,81 @@
 openapi: 3.0.0
-
 info:
   title: Zelect API
-  description: Zelect Backend API Documentation
-  version: 1.0.0
-
-
+  description: |
+    전체 API 문서입니다.
+    로그인 응답의 accessToken을 Authorize에 입력해야합니다.
+  version: 1.1.0
 servers:
   - url: http://localhost:3000
     description: Local Server
-
-
 tags:
   - name: Home
-    description: Home 관련 API
-
-
+  - name: Category
+  - name: Brand
+  - name: Product
+  - name: Search
+  - name: User
+  - name: Like
+  - name: Cart
+  - name: Order
+  - name: Payment
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: 회원 로그인 API에서 발급된 accessToken
 paths:
-
   /api/home/banner:
-    $ref: "./home.yaml#/paths/~1api~1home~1banner"
+    $ref: './api.json#/paths/~1api~1home~1banner'
+  /api/home/foryou:
+    $ref: './api.json#/paths/~1api~1home~1foryou'
+  /api/home/new:
+    $ref: './api.json#/paths/~1api~1home~1new'
+  /api/home/sdui:
+    $ref: './api.json#/paths/~1api~1home~1sdui'
+  /api/category/categories:
+    $ref: './api.json#/paths/~1api~1category~1categories'
+  /api/brand/brandlist:
+    $ref: './api.json#/paths/~1api~1brand~1brandlist'
+  /api/brand/brand-of-week:
+    $ref: './api.json#/paths/~1api~1brand~1brand-of-week'
+  /api/products/by-brand:
+    $ref: './api.json#/paths/~1api~1products~1by-brand'
+  /api/products/by-category:
+    $ref: './api.json#/paths/~1api~1products~1by-category'
+  /api/products/{productId}:
+    $ref: './api.json#/paths/~1api~1products~1{productId}'
+  /api/search:
+    $ref: './api.json#/paths/~1api~1search'
+  /api/users/signup:
+    $ref: './api.json#/paths/~1api~1users~1signup'
+  /api/users/login:
+    $ref: './api.json#/paths/~1api~1users~1login'
+  /api/like:
+    $ref: './api.json#/paths/~1api~1like'
+  /api/like/products/{productId}:
+    $ref: './api.json#/paths/~1api~1like~1products~1{productId}'
+  /api/cart:
+    $ref: './api.json#/paths/~1api~1cart'
+  /api/cart/items:
+    $ref: './api.json#/paths/~1api~1cart~1items'
+  /api/cart/items/{cartItemId}:
+    $ref: './api.json#/paths/~1api~1cart~1items~1{cartItemId}'
+  /api/order:
+    $ref: './api.json#/paths/~1api~1order'
+  /api/order/{orderId}:
+    $ref: './api.json#/paths/~1api~1order~1{orderId}'
+  /api/order/{orderId}/shipment:
+    $ref: './api.json#/paths/~1api~1order~1{orderId}~1shipment'
+  /api/payments/confirm:
+    $ref: './api.json#/paths/~1api~1payments~1confirm'
+  /api/payments/complete:
+    $ref: './api.json#/paths/~1api~1payments~1complete'
+  /api/payments/{paymentId}/cancel-all:
+    $ref: './api.json#/paths/~1api~1payments~1{paymentId}~1cancel-all'
+  /api/payments/{paymentId}/cancel:
+    $ref: './api.json#/paths/~1api~1payments~1{paymentId}~1cancel'
+  /api/payments/webhook:
+    $ref: './api.json#/paths/~1api~1payments~1webhook'

@@ -15,6 +15,7 @@
     "db:seed:products": "tsx src/database/seed-products.ts",
     "db:generate:products": "tsx src/database/generate-product-seed.ts",
     "dev": "tsx watch src/server.ts",
+    "docs:validate": "node scripts/validate-openapi.cjs",
     "format": "prettier --write ."
   },
   "dependencies": {
